@@ -426,7 +426,7 @@ community|社区
 civic engagement|公民参与
 `);
 
-  addDeck("雅思话题：工作与经济", `
+  addDeck("雅思话题：句作与经济", `
 employment|就业
 unemployment|失业
 workforce|劳动力

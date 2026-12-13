@@ -263,7 +263,7 @@ function initFromHash() {
 }
 
 function setActiveNav(view) {
-  const map = { home: "home", courses: "courses", units: "courses", lesson: "courses", vocab: "courses", exam: "courses", speak: "speak", progress: "progress" };
+  const map = { home: "home", courses: "courses", units: "courses", lesson: "courses", vocab: "vocab", exam: "courses", speak: "speak", progress: "progress" };
   const active = map[view] || view;
   $$(".nav-link, .bn-item").forEach((b) => b.classList.toggle("is-active", b.dataset.nav === active));
 }
@@ -276,6 +276,7 @@ function bindNav() {
       else if (target === "courses") go("courses");
       else if (target === "speak") go("speak");
       else if (target === "progress") go("progress");
+      else if (target === "vocab") go("vocab", { lang: state.lang || "en" });
     });
   });
 }
@@ -475,6 +476,19 @@ function renderLessonBody() {
   else if (state.tab === "quiz") renderQuiz(body, lang, unit);
 }
 
+function imageKeyFor(w) {
+  if (!w) return "study";
+  var key = String(w).toLowerCase();
+  if (typeof IMG_KEYS !== "undefined" && (IMG_KEYS[w] || IMG_KEYS[key])) return IMG_KEYS[w] || IMG_KEYS[key];
+  return /^[a-z]+$/.test(key) ? key : "study";
+}
+
+function visualImg(item) {
+  var url = (item && item.img) || (typeof IMG_URL === "function" ? IMG_URL(imageKeyFor(item && item.w)) : "");
+  if (!url) return "";
+  return `<div style="margin-top:12px"><img src="${url}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'" style="width:100%;max-width:260px;height:150px;object-fit:cover;border-radius:12px;display:block;margin:0 auto;" /></div>`;
+}
+
 function renderVocab(body, lang, unit) {
   const v = unit.vocab;
   body.innerHTML = `
@@ -489,6 +503,8 @@ function renderVocab(body, lang, unit) {
           <div class="flash-face flash-back">
             <div class="flash-kicker"><span>释义</span><span>${state.cardIndex + 1}/${v.length}</span></div>
             <div class="flash-meaning">${v[state.cardIndex].m}</div>
+            ${visualImg(v[state.cardIndex])}
+            ${v[state.cardIndex].ex ? `<div class="flash-example">${escapeHtml(v[state.cardIndex].ex)}</div>` : ""}
             <div class="flash-word" style="font-size:20px">${v[state.cardIndex].w}</div>
           </div>
         </div>
@@ -1375,6 +1391,9 @@ function renderVocabBank() {
         <button class="back-btn" data-back="units">‹</button>
         <span class="crumb">${L.flag} ${L.name} · 词汇库</span>
       </div>
+      <div class="seg" id="vocabLangSeg">
+        ${Object.keys(LANGUAGES).map((k) => `<button class="seg-btn ${k === lang ? "is-active" : ""}" data-lang="${k}">${LANGUAGES[k].flag} ${LANGUAGES[k].name}</button>`).join("")}
+      </div>
       <p class="section-hint">按主题扩充词汇，点卡片翻转看释义。</p>
       <div class="unit-list">
         ${decks.map((d, i) => `
@@ -1388,6 +1407,9 @@ function renderVocabBank() {
           </button>`).join("")}
       </div>`;
     $("[data-back=units]", app).addEventListener("click", () => go("units", { lang }));
+    $$("#vocabLangSeg .seg-btn", app).forEach((b) =>
+      b.addEventListener("click", () => go("vocab", { lang: b.dataset.lang }))
+    );
     $$("[data-deck]", app).forEach((b) =>
       b.addEventListener("click", () => {
         state.deck = Number(b.dataset.deck);
@@ -1419,6 +1441,7 @@ function renderVocabBank() {
           <div class="flash-face flash-back">
             <div class="flash-kicker"><span>释义</span><span>${state.deckIndex + 1}/${items.length}</span></div>
             <div class="flash-meaning">${item.m}</div>
+            ${visualImg(item)}
             <div class="flash-word" style="font-size:20px">${item.w}</div>
           </div>
         </div>

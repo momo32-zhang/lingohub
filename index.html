@@ -4,9 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#6d5cff" />
-  <title>LingoHub · 语言星球 — 英语 · 日语 · 韩语 · 西语 · 中医药</title>
-  <meta name="description" content="免费的多语种学习网站，包含英语、日语、韩语、西班牙语课程与中医药基础，支持单词卡、测验、语音口语练习和 AI 对话。" />
+  <title>LingoHub · 语言星球 — 英语 · 日语 · 韩语 · 西语</title>
+  <meta name="description" content="免费的多语种学习网站，包含英语、日语、韩语、西班牙语课程，支持单词卡、测验和语音口语练习。" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .flash-example { margin-top: 8px; font-size: 13.5px; font-style: italic; opacity: .85; max-width: 32em; line-height: 1.45; }
+  </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
 </head>
 <body>
@@ -21,6 +24,7 @@
     <nav class="top-nav" aria-label="主导航">
       <button data-nav="home" class="nav-link is-active">首页</button>
       <button data-nav="courses" class="nav-link">课程</button>
+      <button data-nav="vocab" class="nav-link">词库</button>
       <button data-nav="speak" class="nav-link">口语</button>
       <button data-nav="progress" class="nav-link">我的</button>
     </nav>
@@ -35,6 +39,9 @@
     </button>
     <button data-nav="courses" class="bn-item">
       <span class="bn-icon">📚</span><span class="bn-text">课程</span>
+    </button>
+    <button data-nav="vocab" class="bn-item">
+      <span class="bn-icon">📖</span><span class="bn-text">词库</span>
     </button>
     <button data-nav="speak" class="bn-item">
       <span class="bn-icon">🎤</span><span class="bn-text">口语</span>
@@ -51,6 +58,7 @@
   <script src="data-en-vocab-b.js"></script>
   <script src="data-en-vocab-c.js"></script>
   <script src="data-en-vocab-d.js"></script>
+  <script src="data-examples.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
